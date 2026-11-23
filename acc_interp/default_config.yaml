@@ -1,0 +1,73 @@
+# acc-interp run config. Every setting below has a default; keep only the lines you change.
+# Relative paths are relative to the folder this file is in. All outputs go in that folder too.
+
+signals: null                 # REQUIRED: ACC++ signals .h5 (a group per layer: S_U, S_V, metadata, edges, edge_type)
+
+model:
+  name: gemma-2-2b            # subject model the signals come from (TransformerLens name)
+  rotate: auto                # RoPE rotation of the residual stream; auto = on for rotary models
+  bias: auto                  # b_Q/b_K offset per signal; auto = on when the model has attention biases
+  device: cuda
+
+corpus:
+  name: NeelNanda/pile-10k    # Hugging Face dataset, or a local .jsonl/.json/.csv/.parquet/.txt file
+  split: train
+  column: text
+  n_docs: null                # null = every document
+  window: 32                  # tokens per row; every example is one row
+  tokenization: concat        # concat: TransformerLens tokenize_and_concatenate (the paper's)
+                              # per_doc: each document on its own, so no <bos> lands mid-text
+
+examples:
+  k: 40                       # top examples kept per signal (and as many random ones)
+  ranking: score_attn_uniform # score: highest u[dest]·v[src]
+                              # score_attn_uniform: same, skipping pairs whose attention < 1/(d+1)
+  batch_size: 64
+  sig_chunk: 400              # signals scored at once (lower it if the GPU runs out of memory)
+  seed: 0
+
+labeler:
+  model: neuralmagic/DeepSeek-R1-Distill-Llama-70B-FP8-dynamic
+  tensor_parallel: 2          # GPUs
+  n_examples: null            # top examples shown; null = all k
+  temperature: 0.6
+  max_tokens: 4096
+  reasoning: true             # the model thinks in <think>...</think> first; no closing tag = no label
+  batch_size: 128
+  seed: 42
+  prompt: null                # a text file with your own system prompt; null = built-in
+  vllm: {dtype: bfloat16, gpu_memory_utilization: 0.9, max_model_len: 8192}
+
+grader:
+  model: Qwen/Qwen3.8-27B
+  tensor_parallel: 2
+  chat_kwargs: {enable_thinking: false}   # passed to the chat template
+  n_examples: 20              # top examples graded, and as many random ones (<= k)
+  group_size: 5               # top (and random) examples per grading prompt
+  temperature: 0.0
+  max_tokens: 512
+  batch_size: 256
+  seed: 42
+  prompt: null                # your own system prompt; {n} is replaced by 2 * group_size
+  paper_truncation: false     # true: cut the longest example in each prompt by 1-2 characters, as the
+                              # paper's code (and our earlier runs) did by accident
+  vllm: {dtype: bfloat16, gpu_memory_utilization: 0.9, max_model_len: 8192}
+
+score:
+  alpha: 0.05                 # Benjamini-Hochberg false discovery rate
+
+report:
+  per_group: 25               # signals shown per group (interpretable / not)
+  seed: 0
+
+# Only for `acc-interp submit`. options are passed to the scheduler as they are; setup lines run
+# at the start of the job. Settings at the top apply to every job, those under jobs to one stage.
+cluster:
+  scheduler: slurm            # slurm | sge
+  options: []
+  setup: []
+  jobs:
+    extract: {options: [], setup: []}           # tokenize + extract, 1 GPU
+    label:   {options: [], setup: [], tasks: 1} # tasks = jobs labeling layers in parallel
+    grade:   {options: [], setup: []}
+    score:   {options: [], setup: []}           # score + report, CPU only

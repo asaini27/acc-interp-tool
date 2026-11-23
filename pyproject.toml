@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acc-interp"
+version = "0.1.0"
+description = "English labels for ACC++ circuit signals, graded by an LLM judge"
+readme = "acc_interp/README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "h5py", "scipy", "pyyaml", "transformers"]
+
+[project.optional-dependencies]
+# tokenize + extract. Rotary models (gemma) also need accpp_tracer, from the ACC++ repo.
+extract = ["torch", "transformer_lens", "datasets", "einops", "tqdm"]
+# label + grade
+llm = ["vllm"]
+
+[project.scripts]
+acc-interp = "acc_interp.cli:main"
+
+[tool.setuptools]
+packages = ["acc_interp"]
+
+[tool.setuptools.package-data]
+acc_interp = ["default_config.yaml", "report_template.html", "prompts/*.txt", "examples/*.yaml"]

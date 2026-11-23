@@ -1,0 +1,48 @@
+# Our gemma-2-2b pile-10k run on BU's SCC (62.5% interpretable): attention >= uniform ranking,
+# DeepSeek-70B labeler, Qwen3.8-27B judge. Every other setting is the default.
+#   mkdir -p /projectnb/mcnet/asaini/runs/gemma_pile10k
+#   cp acc_interp/examples/scc_gemma_pile10k.yaml /projectnb/mcnet/asaini/runs/gemma_pile10k/config.yaml
+#   python -m acc_interp submit /projectnb/mcnet/asaini/runs/gemma_pile10k/config.yaml
+
+signals: /projectnb/mcnet/gvfranco/interpreting-signals/signals_balanced_gemma-2-2b_sample_n100.h5
+
+model:
+  name: gemma-2-2b
+
+grader:
+  paper_truncation: true      # grade exactly as the earlier run did
+
+cluster:
+  scheduler: sge
+  options: ["-P mcnet"]
+  setup:
+    - module load miniconda/23.11.0
+    - export HF_TOKEN=$(cat ~/.cache/huggingface/token 2>/dev/null)
+    # compile caches on projectnb, not the (10 GB) home directory
+    - export VLLM_CACHE_ROOT=/projectnb/mcnet/asaini/cache/vllm TRITON_CACHE_DIR=/projectnb/mcnet/asaini/cache/triton
+    - export TORCHINDUCTOR_CACHE_DIR=/projectnb/mcnet/asaini/cache/inductor
+  jobs:
+    extract:
+      options: ["-pe omp 4", "-l gpus=1", "-l gpu_c=8.9", "-l h_rt=6:00:00"]
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
+        - export HF_HUB_CACHE=/projectnb/mcnet/asaini/hf-cache HF_DATASETS_CACHE=/projectnb/mcnet/asaini/hf-cache
+        - export HF_DATASETS_OFFLINE=1   # pile-10k is already in that cache
+    label:
+      tasks: 10
+      options: ["-pe omp 8", "-l gpus=2", "-l gpu_c=8.9", "-l h_rt=12:00:00"]   # 8.9: the labeler is FP8
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
+        - export HF_HOME=/projectnb/mcnet/asaini/hf-cache-llm
+    grade:
+      options: ["-pe omp 8", "-l gpus=2", "-l gpu_c=8.9", "-l h_rt=24:00:00"]
+      setup:
+        # Qwen3.8 needs transformers 5 + vllm 0.31
+        - conda activate /projectnb/mcnet/asaini/.conda/envs/qwen35
+        - export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH   # conda libstdc++ on any node
+        - export VLLM_USE_FLASHINFER_SAMPLER=0                       # avoids flashinfer JIT (needs nvcc)
+        - export HF_HOME=/projectnb/mcnet/asaini/hf-cache-llm
+    score:
+      options: ["-pe omp 1", "-l h_rt=1:00:00"]
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
