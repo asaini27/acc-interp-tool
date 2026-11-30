@@ -59,6 +59,8 @@ def run(run, force=False):
     if not run.begin("extract", "extract", force):
         return
     run.require("tokenize", "extract")
+    if run.cfg["circuits"]["graphs"]:
+        run.require("signals", "extract")
     import torch
     from einops import einsum
     from tqdm import tqdm

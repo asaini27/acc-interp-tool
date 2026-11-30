@@ -9,8 +9,9 @@ DEFAULTS_FILE = os.path.join(os.path.dirname(__file__), "default_config.yaml")
 
 # The settings each stage's output depends on. A stage also depends on every stage before it,
 # so changing e.g. the grader invalidates grading and scoring but not the labels.
-STAGES = ["tokenize", "extract", "label", "grade", "score"]
+STAGES = ["signals", "tokenize", "extract", "label", "grade", "score"]
 DEPENDS = {
+    "signals": ["model.name", "circuits"],
     "tokenize": ["model.name", "corpus"],
     "extract": ["signals", "model", "examples"],
     "label": ["labeler"],
@@ -54,8 +55,16 @@ class Run:
         self.cfg = defaults()
         _merge(self.cfg, user)
         c = self.cfg
-        if not c["signals"]:
-            raise SystemExit("config: 'signals' is required (path to the ACC++ signals .h5)")
+        cc = c["circuits"]
+        if cc["graphs"]:
+            if c["signals"]:
+                raise SystemExit("config: give either 'signals' (a signals file) or 'circuits' (graphs to build it from), not both")
+            if not cc["prompts"]:
+                raise SystemExit("config: circuits.prompts is required with circuits.graphs (which prompt each graph was traced on)")
+            cc["graphs"], cc["prompts"] = self.path(cc["graphs"]), self.path(cc["prompts"])
+            c["signals"] = "signals.h5"          # built by the signals stage, in the run folder
+        elif not c["signals"]:
+            raise SystemExit("config: set 'signals' (an ACC++ signals .h5) or 'circuits' (the graphs to build it from)")
         c["signals"] = self.path(c["signals"])
         if _is_file(c["corpus"]["name"]) or os.path.exists(self.path(c["corpus"]["name"])):
             c["corpus"]["name"] = self.path(c["corpus"]["name"])
@@ -106,6 +115,8 @@ class Run:
         out = {}
         for s in STAGES[:STAGES.index(stage) + 1]:
             for dotted in DEPENDS[s]:
+                if dotted == "circuits" and not self.cfg["circuits"]["graphs"]:
+                    continue                     # no graphs: runs keep the settings key they had before
                 v = self.cfg
                 for part in dotted.split("."):
                     v = v[part]

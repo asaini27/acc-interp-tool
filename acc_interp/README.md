@@ -2,7 +2,7 @@
 
 English labels for the signals in ACC++ circuits, and a test of how many of those labels hold up.
 
-You give it a signals file from ACC++. For every signal it does four things:
+You give it the circuits you traced with ACC++: the graph files and the prompts they were traced on (or a signals file built from them). For every signal it does four things:
 
 1. Finds the 40 places in a text corpus where the signal fires hardest, plus 40 random places.
 2. Has an LLM (the *labeler*) read the top examples and write a one-line label.
@@ -49,6 +49,8 @@ Everything a run produces goes into its folder:
 | `score` | `score.alpha` |
 | `report` | how many signals to show |
 
+Each stage is skipped if it already finished with the same settings, and picks up where it stopped if it was interrupted. Labeling resumes per layer; grading resumes per signal. If you change a setting after a stage ran, the stage refuses to mix old and new results. Use a new folder, or pass `--force` to redo that stage and everything after it.
+
 ## Labeling and grading through an API
 
 The labeler and the judge don't have to run on your own GPUs. Set `backend` to `anthropic` (the Claude API) or `openai` (OpenAI, or any provider or server with an OpenAI-compatible API), install the extra with `pip install -e ".[api]"`, and set the API key:
@@ -69,11 +71,46 @@ export ANTHROPIC_API_KEY=...      # or OPENAI_API_KEY; or name your own variable
 
 Tokenizing and extracting still run the traced model on the corpus (GPT-2 is fine on a laptop CPU; gemma is faster with a GPU), but labeling and grading then need no GPU at all. Costs scale with the number of signals: each one takes one labeling request and `n_examples / group_size` grading requests. Results depend on which models label and grade, so report them with your numbers (the config in the run folder records them).
 
-Each stage is skipped if it already finished with the same settings, and picks up where it stopped if it was interrupted. Labeling resumes per layer; grading resumes per signal. If you change a setting after a stage ran, the stage refuses to mix old and new results. Use a new folder, or pass `--force` to redo that stage and everything after it.
+The `openai` backend isn't limited to OpenAI: it works with any service that offers an OpenAI-compatible chat API. Set `api.base_url` to the provider's endpoint and `api.key_env` to the variable holding its key. For example (check each provider's docs for the current URL):
+
+| Provider | `api.base_url` |
+|---|---|
+| OpenAI | leave it `null` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` |
+| Mistral | `https://api.mistral.ai/v1` |
+| DeepSeek | `https://api.deepseek.com` |
+| Together | `https://api.together.xyz/v1` |
+| Groq | `https://api.groq.com/openai/v1` |
+| OpenRouter (many models behind one key) | `https://openrouter.ai/api/v1` |
+| Ollama on your own machine | `http://localhost:11434/v1` |
+| a vLLM server | `http://<host>:8000/v1` |
+
+For a reasoning model whose answer comes with its thinking in `<think>...</think>`, keep `labeler.reasoning: true`; otherwise set it to `false`.
+
+## Starting from circuit graphs
+
+ACC++ saves each traced circuit as a graph (`nx.write_graphml`, or a pickled networkx graph). Each edge holds only one side of its signal, and the graph doesn't record its prompt, so the first stage, `signals`, rebuilds both sides of every edge from the model and writes `signals.h5` into the run folder. It needs `accpp_tracer` (`pip install git+https://github.com/gaabrielfranco/accpp-tracer`) and two things in the config:
+
+```yaml
+model:
+  name: gpt2-small                  # the model you traced
+circuits:
+  graphs: my_graphs/                # the .graphml / .pkl files
+  prompts: my_graphs/prompts.jsonl  # which prompt each graph was traced on
+```
+
+with one line per graph in `prompts.jsonl`:
+
+```
+{"graph": "circuit_0.graphml", "prompt": "When Mary and John went to the store, John gave a drink to"}
+{"graph": "circuit_1.graphml", "prompt": "After Sarah and Tom met at the park, Tom handed a book to", "prompt_id": 7}
+```
+
+Use the exact prompt string you passed to `Tracer.trace`, and the same `prepend_bos` (`circuits.prepend_bos`; leave it `null` if you used the default). Instead of `"prompt"` you can give the token ids, `"tokens": [...]`. `prompt_id` is optional (default: the line number) and appears in the results so you can match signals back to prompts.
 
 ## Signals file
 
-One HDF5 group per layer, `layer_<L>`, each with one row per signal:
+If you already have one (for example, built by the ACC++ repo's `extract_signals.py`), set `signals:` instead of `circuits:`. One HDF5 group per layer, `layer_<L>`, each with one row per signal:
 
 - `S_U`, `S_V` (`n × d_model`): the destination- and source-side vectors
 - `metadata` (`n × ≥2`): column 0 is the prompt ID, column 1 is the attention head

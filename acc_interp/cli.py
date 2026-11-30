@@ -16,7 +16,7 @@ import sys
 
 from . import config
 
-STAGES = ["tokenize", "extract", "label", "grade", "score", "report"]
+STAGES = ["signals", "tokenize", "extract", "label", "grade", "score", "report"]
 
 
 def cmd_init(a):
@@ -35,7 +35,10 @@ def cmd_init(a):
 
 def cmd_stage(a):
     run = config.Run(a.config)
-    if a.stage == "tokenize":
+    if a.stage == "signals":
+        from . import circuits
+        circuits.run(run, a.force)
+    elif a.stage == "tokenize":
         from . import corpus
         corpus.run(run, a.force)
     elif a.stage == "extract":
@@ -73,7 +76,8 @@ def cmd_submit(a):
 
 def cmd_status(a):
     run = config.Run(a.config)
-    for s in ("tokenize", "extract"):
+    stages = ("signals", "tokenize", "extract") if run.cfg["circuits"]["graphs"] else ("tokenize", "extract")
+    for s in stages:
         print(f"{s:9s} {run.status(s) or '-'}")
     if os.path.exists(run.examples):
         layers = config.layers_in(run.examples)
@@ -104,12 +108,25 @@ def cmd_check(a):
         ok &= good
         print(("ok    " if good else "FAIL  ") + msg)
 
-    from .extract import check_signals
-    try:
-        layers = check_signals(c["signals"])
-        say(True, f"signals: {len(layers)} layers in {c['signals']}")
-    except SystemExit as e:
-        say(False, str(e))
+    if c["circuits"]["graphs"]:
+        from .circuits import read_prompts
+        try:
+            items = read_prompts(c["circuits"]["prompts"], c["circuits"]["graphs"])
+            say(True, f"circuits: {len(items)} graphs with prompts, from {c['circuits']['prompts']}")
+        except (SystemExit, OSError, ValueError, KeyError) as e:
+            say(False, f"circuits: {e}")
+        try:
+            import accpp_tracer
+            say(True, f"accpp_tracer {getattr(accpp_tracer, '__version__', '')} installed (builds the signals)")
+        except ImportError:
+            say(False, "accpp_tracer is not installed (pip install git+https://github.com/gaabrielfranco/accpp-tracer)")
+    else:
+        from .extract import check_signals
+        try:
+            layers = check_signals(c["signals"])
+            say(True, f"signals: {len(layers)} layers in {c['signals']}")
+        except SystemExit as e:
+            say(False, str(e))
     name = c["corpus"]["name"]
     if os.path.isabs(name):
         say(os.path.exists(name), f"corpus: local file {name}")

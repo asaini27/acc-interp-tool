@@ -1,7 +1,15 @@
 # acc-interp run config. Every setting below has a default; keep only the lines you change.
 # Relative paths are relative to the folder this file is in. All outputs go in that folder too.
 
-signals: null                 # REQUIRED: ACC++ signals .h5 (a group per layer: S_U, S_V, metadata, edges, edge_type)
+# The signals to interpret: EITHER a signals file, OR the ACC++ circuit graphs to build it from.
+signals: null                 # ACC++ signals .h5 (a group per layer: S_U, S_V, metadata, edges, edge_type)
+circuits:
+  graphs: null                # folder of traced circuit graphs (.graphml, or networkx .pkl)
+  prompts: null               # .jsonl, one line per graph: {"graph": "<file name>", "prompt": "<text>"}
+                              # (or "tokens": [ids] instead of "prompt"; optional "prompt_id": n)
+  prepend_bos: null           # as when tracing; null = the model's default
+  flavor: normalized          # tracer signal flavor: normalized (gemma's rotation is applied at scoring
+                              # time, in extract) | rotated_normalized | raw
 
 model:
   name: gemma-2-2b            # subject model the signals come from (TransformerLens name)
