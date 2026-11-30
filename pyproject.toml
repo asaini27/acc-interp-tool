@@ -13,8 +13,10 @@ dependencies = ["numpy", "h5py", "scipy", "pyyaml", "transformers"]
 [project.optional-dependencies]
 # tokenize + extract. Rotary models (gemma) also need accpp_tracer, from the ACC++ repo.
 extract = ["torch", "transformer_lens", "datasets", "einops", "tqdm"]
-# label + grade
+# label + grade on local GPUs
 llm = ["vllm"]
+# label + grade through an API instead
+api = ["anthropic", "openai"]
 
 [project.scripts]
 acc-interp = "acc_interp.cli:main"

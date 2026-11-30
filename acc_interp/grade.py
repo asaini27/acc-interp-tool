@@ -9,17 +9,19 @@ in order, so the shuffles are reproducible; a rerun resumes at the first ungrade
 import ast
 import os
 import random
+import re
 
 import h5py
 import numpy as np
 
+from . import llm
 from .config import layers_in
 from .label import mark, merge
 
 PROMPT = os.path.join(os.path.dirname(__file__), "prompts", "grade.txt")
 
 
-def build_prompt(top, rand, label, tokens, subject_tok, chat_tok, system, chat_kwargs, paper_truncation=False):
+def build_messages(top, rand, label, tokens, subject_tok, system, paper_truncation=False):
     lines = [f"- {mark(subject_tok, tokens[s], d, v)!r}" for s, d, v in list(top) + list(rand)]
     truth = np.array([1] * len(top) + [0] * len(rand))
     order = list(range(len(lines)))
@@ -29,12 +31,14 @@ def build_prompt(top, rand, label, tokens, subject_tok, chat_tok, system, chat_k
     if paper_truncation:   # the paper's code kept these in a fixed-width numpy array, cutting the longest
         lines = [ln[:width] for ln in lines]
     user = f"Feature interpretation: {label}\nText examples:\n\n" + "\n".join(lines)
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-    return chat_tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **chat_kwargs), truth[order]
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}], truth[order]
 
 
-def parse(text, n):
+def parse(text, n, lenient=False):
     text = text.replace("```python\n", "").replace("\n```", "")
+    if lenient:   # API models may add a sentence around the dict; local runs stay exactly as before
+        m = re.search(r"\{[^{}]*\}", text)
+        text = m.group(0) if m else text
     try:
         d = ast.literal_eval(text.strip())
         if len(d) != n:
@@ -56,15 +60,12 @@ def run(run, force=False):
     import torch
     torch.manual_seed(c["seed"])
     from transformers import AutoTokenizer
-    from vllm import LLM, SamplingParams
 
     system = open(c["prompt"] or PROMPT).read().replace("{n}", str(2 * G))
     tokens = np.load(run.tokens, mmap_mode="r")
     subject_tok = AutoTokenizer.from_pretrained(run.tokenizer)
-    llm = LLM(model=c["model"], tensor_parallel_size=c["tensor_parallel"], seed=c["seed"], **c["vllm"])
-    chat_tok = AutoTokenizer.from_pretrained(c["model"])
-    sampling = SamplingParams(temperature=c["temperature"], max_tokens=c["max_tokens"], top_p=1.0,
-                              stop=["\n\n\n"], seed=c["seed"])
+    model = llm.make(c, stop=["\n\n\n"])
+    lenient = c["backend"] != "vllm"
 
     for L in layers_in(run.examples):
         with h5py.File(run.examples, "r+") as f:
@@ -87,7 +88,7 @@ def run(run, force=False):
                 top_idx = g["topk_indices"][b0:b1]
                 rnd_idx = g["random_indices"][b0:b1]
                 labels = g["topk_interpretations"][b0:b1]
-            prompts, truth = [], []
+            convs, truth = [], []
             for i in range(b1 - b0):
                 label = labels[i].decode() if isinstance(labels[i], bytes) else str(labels[i])
                 top, rnd = top_idx[i][:N], rnd_idx[i][:N]
@@ -95,11 +96,11 @@ def run(run, force=False):
                 random.shuffle(shuf)
                 top, rnd = top[shuf], rnd[shuf]
                 for j in range(0, N, G):
-                    p, t = build_prompt(top[j:j + G], rnd[j:j + G], label, tokens, subject_tok,
-                                        chat_tok, system, c["chat_kwargs"], c["paper_truncation"])
-                    prompts.append(p)
+                    m, t = build_messages(top[j:j + G], rnd[j:j + G], label, tokens, subject_tok,
+                                          system, c["paper_truncation"])
+                    convs.append(m)
                     truth.append(t if label != "" else np.full(2 * G, -1))
-            pred = [parse(out.outputs[0].text, 2 * G) for out in llm.generate(prompts, sampling)]
+            pred = [parse(text, 2 * G, lenient) for text in model.generate(convs)]
             with h5py.File(run.examples, "r+") as f:
                 g = f[f"layer_{L}"]
                 g["scoring_labels"][b0:b1] = np.array(truth).reshape(b1 - b0, -1)

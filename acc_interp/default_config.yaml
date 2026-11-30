@@ -26,9 +26,14 @@ examples:
   sig_chunk: 400              # signals scored at once (lower it if the GPU runs out of memory)
   seed: 0
 
+# Labeler and grader: backend vllm runs the model on local GPUs; anthropic (Claude API) and openai
+# (OpenAI or any OpenAI-compatible API) need only an API key, e.g. model: claude-opus-5-5.
+# Claude models take no temperature or seed (ignored), think separately from their answer (so
+# reasoning is ignored too), and need max_tokens of at least 16000 (raised automatically).
 labeler:
+  backend: vllm               # vllm | anthropic | openai
   model: neuralmagic/DeepSeek-R1-Distill-Llama-70B-FP8-dynamic
-  tensor_parallel: 2          # GPUs
+  tensor_parallel: 2          # vllm: GPUs
   n_examples: null            # top examples shown; null = all k
   temperature: 0.6
   max_tokens: 4096
@@ -37,11 +42,19 @@ labeler:
   seed: 42
   prompt: null                # a text file with your own system prompt; null = built-in
   vllm: {dtype: bfloat16, gpu_memory_utilization: 0.9, max_model_len: 8192}
+  api:                        # only for the anthropic / openai backends
+    key_env: null             # env var holding the API key (default ANTHROPIC_API_KEY / OPENAI_API_KEY)
+    base_url: null            # openai backend: another OpenAI-compatible server
+    concurrency: 16           # requests in flight at once
+    effort: null              # anthropic: low | medium | high | xhigh | max (null = the model's default)
+    refusal_fallback: true    # anthropic: a declined request is retried on another model in the same call
+    extra: {}                 # added to every request as is
 
 grader:
+  backend: vllm               # vllm | anthropic | openai
   model: Qwen/Qwen3.8-27B
-  tensor_parallel: 2
-  chat_kwargs: {enable_thinking: false}   # passed to the chat template
+  tensor_parallel: 2          # vllm: GPUs
+  chat_kwargs: {enable_thinking: false}   # vllm: passed to the chat template
   n_examples: 20              # top examples graded, and as many random ones (<= k)
   group_size: 5               # top (and random) examples per grading prompt
   temperature: 0.0
@@ -52,6 +65,13 @@ grader:
   paper_truncation: false     # true: cut the longest example in each prompt by 1-2 characters, as the
                               # paper's code (and our earlier runs) did by accident
   vllm: {dtype: bfloat16, gpu_memory_utilization: 0.9, max_model_len: 8192}
+  api:                        # only for the anthropic / openai backends
+    key_env: null             # env var holding the API key (default ANTHROPIC_API_KEY / OPENAI_API_KEY)
+    base_url: null            # openai backend: another OpenAI-compatible server
+    concurrency: 16           # requests in flight at once
+    effort: null              # anthropic: low | medium | high | xhigh | max (null = the model's default)
+    refusal_fallback: true    # anthropic: a declined request is retried on another model in the same call
+    extra: {}                 # added to every request as is
 
 score:
   alpha: 0.05                 # Benjamini-Hochberg false discovery rate

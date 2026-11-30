@@ -12,7 +12,7 @@ You give it a signals file from ACC++. For every signal it does four things:
 ## Install
 
 ```
-pip install -e ".[extract,llm]"    # from the repo root
+pip install -e ".[extract,llm]"    # from the repo root; ".[extract,api]" to label and grade through an API
 ```
 
 The labeling and grading models run on [vLLM](https://docs.vllm.ai), and each needs one or two large GPUs. Rotary models such as gemma also need `accpp_tracer` from the ACC++ repo. Each stage can run in its own environment, because stages share only files. If you can't install into an environment, `python -m acc_interp` works with the repo on `PYTHONPATH`.
@@ -48,6 +48,26 @@ Everything a run produces goes into its folder:
 | `grade` | `grader`: model, GPUs, examples graded, group size, chat-template options, prompt file |
 | `score` | `score.alpha` |
 | `report` | how many signals to show |
+
+## Labeling and grading through an API
+
+The labeler and the judge don't have to run on your own GPUs. Set `backend` to `anthropic` (the Claude API) or `openai` (OpenAI, or any provider or server with an OpenAI-compatible API), install the extra with `pip install -e ".[api]"`, and set the API key:
+
+```yaml
+labeler:
+  backend: anthropic
+  model: claude-opus-5-5
+grader:
+  backend: anthropic
+  model: claude-opus-5-5
+  api: {effort: low}
+```
+
+```
+export ANTHROPIC_API_KEY=...      # or OPENAI_API_KEY; or name your own variable in api.key_env
+```
+
+Tokenizing and extracting still run the traced model on the corpus (GPT-2 is fine on a laptop CPU; gemma is faster with a GPU), but labeling and grading then need no GPU at all. Costs scale with the number of signals: each one takes one labeling request and `n_examples / group_size` grading requests. Results depend on which models label and grade, so report them with your numbers (the config in the run folder records them).
 
 Each stage is skipped if it already finished with the same settings, and picks up where it stopped if it was interrupted. Labeling resumes per layer; grading resumes per signal. If you change a setting after a stage ran, the stage refuses to mix old and new results. Use a new folder, or pass `--force` to redo that stage and everything after it.
 

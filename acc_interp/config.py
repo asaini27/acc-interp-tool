@@ -28,7 +28,7 @@ def _merge(base, over, where=""):
     for k, v in over.items():
         if k not in base:
             raise SystemExit(f"config: unknown setting '{where}{k}' (see `acc-interp init` for the full list)")
-        if isinstance(base[k], dict) and isinstance(v, dict) and k not in ("vllm", "chat_kwargs", "jobs"):
+        if isinstance(base[k], dict) and isinstance(v, dict) and k not in ("vllm", "chat_kwargs", "jobs", "extra"):
             _merge(base[k], v, f"{where}{k}.")
         elif k == "jobs":
             for stage, job in v.items():
@@ -70,6 +70,9 @@ class Run:
                 raise SystemExit(f"config: {who}.n_examples ({c[who]['n_examples']}) > examples.k ({k})")
         if c["grader"]["n_examples"] % c["grader"]["group_size"]:
             raise SystemExit("config: grader.n_examples must be a multiple of grader.group_size")
+        for who in ("labeler", "grader"):
+            if c[who]["backend"] not in ("vllm", "anthropic", "openai"):
+                raise SystemExit(f"config: {who}.backend must be 'vllm', 'anthropic' or 'openai'")
         if c["examples"]["ranking"] not in ("score", "score_attn_uniform"):
             raise SystemExit("config: examples.ranking must be 'score' or 'score_attn_uniform'")
         if c["corpus"]["tokenization"] not in ("concat", "per_doc"):
@@ -107,6 +110,10 @@ class Run:
                 for part in dotted.split("."):
                     v = v[part]
                 out[dotted] = copy.deepcopy(v)
+        for who in ("labeler", "grader"):   # how requests are sent doesn't change the results
+            if who in out:
+                for k in ("key_env", "concurrency"):
+                    out[who]["api"].pop(k, None)
         return out
 
     def _state(self, name):

@@ -11,6 +11,7 @@ import re
 import h5py
 import numpy as np
 
+from . import llm
 from .config import layers_in
 
 PROMPT = os.path.join(os.path.dirname(__file__), "prompts", "label.txt")
@@ -23,11 +24,10 @@ def mark(tokenizer, row, dest, src):
     return "".join(tokens)
 
 
-def build_prompt(examples, tokens, subject_tok, chat_tok, system):
+def build_messages(examples, tokens, subject_tok, system):
     lines = [f"- {mark(subject_tok, tokens[s], d, v)!r}" for s, d, v in examples]
-    messages = [{"role": "system", "content": system},
-                {"role": "user", "content": "Text examples:\n\n" + "\n".join(lines)}]
-    return chat_tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    return [{"role": "system", "content": system},
+            {"role": "user", "content": "Text examples:\n\n" + "\n".join(lines)}]
 
 
 def extract_label(text, reasoning=True):
@@ -65,21 +65,19 @@ def run(run, task=1, ntasks=1, force=False):
     todo = [L for L in todo if run.begin(f"label_{L}", "label", force)]
     if not todo:
         return
-    fp8_check(c["model"])
+    if c["backend"] == "vllm":
+        fp8_check(c["model"])
     random.seed(c["seed"])
     np.random.seed(c["seed"])
     import torch
     torch.manual_seed(c["seed"])
     from transformers import AutoTokenizer
-    from vllm import LLM, SamplingParams
 
     system = open(c["prompt"] or PROMPT).read()
     tokens = np.load(run.tokens, mmap_mode="r")
     subject_tok = AutoTokenizer.from_pretrained(run.tokenizer)
-    chat_tok = AutoTokenizer.from_pretrained(c["model"])
-    llm = LLM(model=c["model"], tensor_parallel_size=c["tensor_parallel"], seed=c["seed"], **c["vllm"])
-    sampling = SamplingParams(temperature=c["temperature"], max_tokens=c["max_tokens"],
-                              stop=["\n\nText examples"], seed=c["seed"])
+    model = llm.make(c, stop=["\n\nText examples"])
+    reasoning = c["reasoning"] and c["backend"] != "anthropic"   # Claude returns its thinking separately
     os.makedirs(run.labels_dir, exist_ok=True)
 
     for L in todo:
@@ -88,10 +86,9 @@ def run(run, task=1, ntasks=1, force=False):
         labels, raw = [], []
         for b0 in range(0, len(idx), c["batch_size"]):
             print(f"label: layer {L}, signals {b0}-{min(b0 + c['batch_size'], len(idx))} of {len(idx)}", flush=True)
-            prompts = [build_prompt(ex, tokens, subject_tok, chat_tok, system) for ex in idx[b0:b0 + c["batch_size"]]]
-            for out in llm.generate(prompts, sampling):
-                text = out.outputs[0].text
-                lab = extract_label(text, c["reasoning"])
+            convs = [build_messages(ex, tokens, subject_tok, system) for ex in idx[b0:b0 + c["batch_size"]]]
+            for text in model.generate(convs):
+                lab = extract_label(text, reasoning)
                 labels.append(lab if lab is not None else "")
                 raw.append(text)
         dt = h5py.string_dtype(encoding="utf-8")

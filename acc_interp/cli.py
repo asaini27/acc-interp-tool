@@ -122,12 +122,28 @@ def cmd_check(a):
         if torch.cuda.is_available():
             cc = torch.cuda.get_device_capability()
             print(f"      GPU: {torch.cuda.get_device_name()} (compute capability {cc[0]}.{cc[1]})")
-            if "fp8" in c["labeler"]["model"].lower():
+            if c["labeler"]["backend"] == "vllm" and "fp8" in c["labeler"]["model"].lower():
                 say(cc >= (8, 9), "labeler is FP8: needs compute capability >= 8.9 on the label job's GPUs")
         else:
             print("      GPU: none here (fine if the stages run as cluster jobs)")
     except ImportError:
         print("      GPU: torch not installed here")
+    for who in ("labeler", "grader"):
+        b, api = c[who]["backend"], c[who]["api"]
+        if b == "vllm":
+            continue
+        var = api["key_env"] or {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}[b]
+        try:
+            __import__(b)
+            say(True, f"{who}: {b} API, model {c[who]['model']}")
+        except ImportError:
+            say(False, f"{who}: the {b} package is not installed (pip install {b})")
+        if os.environ.get(var):
+            print(f"      {who}: {var} is set")
+        elif b == "anthropic" and not api["key_env"]:
+            print(f"      {who}: {var} not set (fine if you signed in with `ant auth login`)")
+        else:
+            say(False, f"{who}: {var} is not set")
     try:
         from huggingface_hub import get_token
         print(f"      Hugging Face token: {'found' if get_token() else 'none (needed for gated models such as gemma)'}")
