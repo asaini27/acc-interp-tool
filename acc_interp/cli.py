@@ -29,7 +29,7 @@ def cmd_init(a):
         text = text.replace("signals: null ", f"signals: {os.path.abspath(a.signals)} ", 1)
     with open(path, "w") as f:
         f.write(text)
-    print(f"wrote {path}; set 'signals' and anything else you want to change, then:\n"
+    print(f"wrote {path}; set 'signals' (a signals file) or 'circuits' (your traced graphs and their prompts), and anything else you want to change, then:\n"
           f"  acc-interp check {path}\n  acc-interp run {path}    (or: acc-interp submit {path})")
 
 
