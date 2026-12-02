@@ -1,0 +1,52 @@
+# A two-hop prompt's ACC++ circuit on gemma-2-2b ("The capital of the state containing Seattle is"
+# -> " Olympia"), traced with trace_prompts.py, then labeled and graded on pile-10k with the same
+# setup as our 62.5% run (attention >= uniform ranking, DeepSeek-70B labeler, Qwen3.8-27B judge).
+#   python trace_prompts.py --which Seattle          (or qsub trace_prompts.qsub)
+#   mkdir -p /projectnb/mcnet/asaini/runs/gemma_twohop
+#   cp acc_interp/examples/scc_gemma_twohop.yaml /projectnb/mcnet/asaini/runs/gemma_twohop/config.yaml
+#   python -m acc_interp submit /projectnb/mcnet/asaini/runs/gemma_twohop/config.yaml
+
+circuits:
+  graphs: /projectnb/mcnet/asaini/Interpreting-Circuits-LLM/circuits_gemma-2-2b
+  prompts: /projectnb/mcnet/asaini/Interpreting-Circuits-LLM/circuits_gemma-2-2b/prompts.jsonl
+
+model:
+  name: gemma-2-2b
+
+report:
+  per_group: 100              # one circuit has few signals: show them all
+
+cluster:
+  scheduler: sge
+  options: ["-P mcnet"]
+  setup:
+    - module load miniconda/23.11.0
+    - export HF_TOKEN=$(cat ~/.cache/huggingface/token 2>/dev/null)
+    # compile caches on projectnb, not the (10 GB) home directory
+    - export VLLM_CACHE_ROOT=/projectnb/mcnet/asaini/cache/vllm TRITON_CACHE_DIR=/projectnb/mcnet/asaini/cache/triton
+    - export TORCHINDUCTOR_CACHE_DIR=/projectnb/mcnet/asaini/cache/inductor
+  jobs:
+    extract:
+      options: ["-pe omp 4", "-l gpus=1", "-l gpu_c=8.9", "-l h_rt=6:00:00"]
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
+        - export HF_HUB_CACHE=/projectnb/mcnet/asaini/hf-cache HF_DATASETS_CACHE=/projectnb/mcnet/asaini/hf-cache
+        - export HF_DATASETS_OFFLINE=1   # pile-10k is already in that cache
+    label:
+      tasks: 4                  # one circuit: few signals
+      options: ["-pe omp 8", "-l gpus=2", "-l gpu_c=8.9", "-l h_rt=12:00:00"]   # 8.9: the labeler is FP8
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
+        - export HF_HOME=/projectnb/mcnet/asaini/hf-cache-llm
+    grade:
+      options: ["-pe omp 8", "-l gpus=2", "-l gpu_c=8.9", "-l h_rt=6:00:00"]
+      setup:
+        # Qwen3.8 needs transformers 5 + vllm 0.31
+        - conda activate /projectnb/mcnet/asaini/.conda/envs/qwen35
+        - export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH   # conda libstdc++ on any node
+        - export VLLM_USE_FLASHINFER_SAMPLER=0                       # avoids flashinfer JIT (needs nvcc)
+        - export HF_HOME=/projectnb/mcnet/asaini/hf-cache-llm
+    score:
+      options: ["-pe omp 1", "-l h_rt=1:00:00"]
+      setup:
+        - conda activate /projectnb/mcnet/gvfranco/.conda/envs/interpreting-signals
