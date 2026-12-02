@@ -8,8 +8,9 @@ circuits:
   prompts: null               # .jsonl, one line per graph: {"graph": "<file name>", "prompt": "<text>"}
                               # (or "tokens": [ids] instead of "prompt"; optional "prompt_id": n)
   prepend_bos: null           # as when tracing; null = the model's default
-  flavor: normalized          # tracer signal flavor: normalized (gemma's rotation is applied at scoring
-                              # time, in extract) | rotated_normalized | raw
+  flavor: rotated_normalized  # accpp-tracer >= 0.3 only: which signal flavor to build. rotated_normalized
+                              # is what earlier tracers always built, and what reproduces the reference
+                              # gemma signals file (checked with check_converter.py: cosine 1.000000)
 
 model:
   name: gemma-2-2b            # subject model the signals come from (TransformerLens name)
