@@ -18,7 +18,9 @@ def make_run(folder, **settings):
            "corpus": {"name": CORPUS},
            # small: 10 examples per signal; batches of 8 rows, so the last batch (7 rows) is partial
            "examples": {"k": 10, "batch_size": 8},
-           "labeler": {"n_examples": 10}, "grader": {"n_examples": 10, "group_size": 10}}
+           # 10 examples labeled and graded per signal; small batches so an interrupted job stops mid-layer
+           "labeler": {"n_examples": 10, "batch_size": 16},
+           "grader": {"n_examples": 10, "group_size": 5, "batch_size": 4}}
     for section, values in settings.items():
         cfg.setdefault(section, {}).update(values) if isinstance(values, dict) else cfg.update({section: values})
     os.makedirs(folder, exist_ok=True)
@@ -47,3 +49,62 @@ def examples_run(tmp_path_factory):
     for stage in (circuits, corpus, extract):
         stage.run(run)
     return run
+
+
+class FakeLLM:
+    """Stands in for the labeler and the judge (patched over acc_interp.llm.make): instant, free, and
+    with replies we can predict, so tests can check what was sent and where each answer ended up.
+
+    labeler: the label is a fingerprint of the exact examples it was shown, "sig-<hash>".
+    judge:   a perfect judge. It answers 1 for exactly the examples the labeler saw for that label
+             (the top examples) and 0 for the rest (the random ones).
+    `replies` overrides the reply for a given call number (1, 2, ...); `fail_after` raises after
+    that many calls, to imitate a job that dies partway."""
+
+    def __init__(self, replies=None, fail_after=None):
+        self.shown = {}                  # label -> the example lines the labeler saw
+        self.calls, self.sent = 0, []
+        self.replies, self.fail_after = replies or {}, fail_after
+
+    def make(self, c, stop):
+        return self
+
+    @staticmethod
+    def fingerprint(user_message):
+        import hashlib
+        return "sig-" + hashlib.sha1(user_message.encode()).hexdigest()[:8]
+
+    def generate(self, conversations):
+        out = []
+        for conv in conversations:
+            if self.fail_after is not None and self.calls >= self.fail_after:
+                raise RuntimeError("fake job died")
+            self.calls += 1
+            self.sent.append(conv)
+            out.append(self.replies.get(self.calls) or self.answer(conv[-1]["content"]))
+        return out
+
+    def answer(self, user):
+        if user.startswith("Text examples:"):                                   # labeler
+            label = self.fingerprint(user)
+            self.shown[label] = {ln[2:] for ln in user.splitlines() if ln.startswith("- ")}
+            return f"<think>looking at the examples</think>\n[interpretation]: {label}"
+        head, body = user.split("\nText examples:\n\n")                         # judge
+        top = self.shown.get(head.removeprefix("Feature interpretation: "), set())
+        lines = body.splitlines()
+        return str({i + 1: int(ln.split(". ", 1)[1] in top) for i, ln in enumerate(lines)})
+
+
+@pytest.fixture
+def fake_llm(monkeypatch):
+    fake = FakeLLM()
+    monkeypatch.setattr("acc_interp.llm.make", fake.make)
+    return fake
+
+
+@pytest.fixture
+def fresh_run(examples_run, tmp_path):
+    """A copy of the extracted run folder, so each test labels and grades from scratch."""
+    import shutil
+    shutil.copytree(examples_run.dir, tmp_path / "run")
+    return config.Run(tmp_path / "run" / "config.yaml")
