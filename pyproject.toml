@@ -17,6 +17,8 @@ extract = ["torch", "transformer_lens", "datasets", "einops", "tqdm"]
 llm = ["vllm"]
 # label + grade through an API instead
 api = ["anthropic", "openai"]
+# the tests: pip install -e ".[extract,test]", then pytest
+test = ["pytest"]
 
 [project.scripts]
 acc-interp = "acc_interp.cli:main"
@@ -26,3 +28,6 @@ packages = ["acc_interp"]
 
 [tool.setuptools.package-data]
 acc_interp = ["default_config.yaml", "report_template.html", "prompts/*.txt", "examples/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
