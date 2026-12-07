@@ -145,9 +145,11 @@ def run(run, force=False):
     uniform = 1.0 / torch.arange(1, C + 1, device=DEVICE).view(1, C, 1, 1)   # dest at position d sees d+1 tokens
     gen = torch.Generator(device=DEVICE).manual_seed(ex["seed"])
 
+    if len(toks_all) == 0:
+        raise SystemExit("extract: the corpus has no token rows (fewer tokens than corpus.window?)")
     bs = ex["batch_size"]
     global_idx = 0
-    for b0 in tqdm(range(0, len(toks_all) - bs + 1, bs), desc="streaming corpus"):   # last partial batch dropped
+    for b0 in tqdm(range(0, len(toks_all), bs), desc="streaming corpus"):
         toks = torch.from_numpy(toks_all[b0:b0 + bs].astype(np.int64)).to(DEVICE)
         B = toks.shape[0]
         _, cache = model.run_with_cache(toks, names_filter=lambda n: n in hooks,
