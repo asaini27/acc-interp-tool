@@ -1,0 +1,866 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d4" for="edge" attr.name="svs_used" attr.type="string" />
+  <key id="d3" for="edge" attr.name="color" attr.type="string" />
+  <key id="d2" for="edge" attr.name="type" attr.type="string" />
+  <key id="d1" for="edge" attr.name="weight" attr.type="double" />
+  <key id="d0" for="node" attr.name="attn_weight" attr.type="double" />
+  <graph edgedefault="directed">
+    <node id="(9, 6, ' to (1)', ' Mary')">
+      <data key="d0">0.6718643307685852</data>
+    </node>
+    <node id="('Logit direction', ' to (1)')" />
+    <node id="(8, 6, ' to (1)', ' John (1)')">
+      <data key="d0">0.7881478667259216</data>
+    </node>
+    <node id="(7, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(5, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(6, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(0, 11, ' to (1)', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.27865996956825256</data>
+    </node>
+    <node id="(3, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(0, 'AH bias', ' to (1)', ' to (1)')" />
+    <node id="(2, 8, ' to (1)', ' gave')">
+      <data key="d0">0.8083956241607666</data>
+    </node>
+    <node id="(0, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(1, 'AH bias', ' to (1)', ' to (1)')" />
+    <node id="(0, 'AH offset', ' to (1)', ' to (1)')" />
+    <node id="(0, 'MLP', ' gave', ' gave')" />
+    <node id="(1, 'MLP', ' gave', ' gave')" />
+    <node id="(0, 1, ' gave', ' gave')">
+      <data key="d0">0.9746837615966797</data>
+    </node>
+    <node id="(7, 3, ' to (1)', ' gave')">
+      <data key="d0">0.311984658241272</data>
+    </node>
+    <node id="(0, 5, ' gave', ' gave')">
+      <data key="d0">0.9832582473754883</data>
+    </node>
+    <node id="(5, 5, ' John (1)', ' went')">
+      <data key="d0">0.9174101948738098</data>
+    </node>
+    <node id="(0, 'MLP', ' John (1)', ' John (1)')" />
+    <node id="(4, 'MLP', ' John (1)', ' John (1)')" />
+    <node id="(3, 0, ' John (1)', ' John')">
+      <data key="d0">0.7106545567512512</data>
+    </node>
+    <node id="(2, 'MLP', ' John (1)', ' John (1)')" />
+    <node id="(0, 'MLP', ' John', ' John')" />
+    <node id="(4, 7, ' went', ' went')">
+      <data key="d0">0.5337725877761841</data>
+    </node>
+    <node id="(0, 11, ' went', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.5336130261421204</data>
+    </node>
+    <node id="(0, 'AH bias', ' went', ' went')" />
+    <node id="(4, 11, ' went', ' John')">
+      <data key="d0">0.9999831914901733</data>
+    </node>
+    <node id="(0, 'MLP', ' went', ' went')" />
+    <node id="(1, 'MLP', ' John', ' John')" />
+    <node id="(1, 3, ' John', ' John')">
+      <data key="d0">0.13033664226531982</data>
+    </node>
+    <node id="(0, 5, ' John', ' John')">
+      <data key="d0">0.8526738882064819</data>
+    </node>
+    <node id="(3, 2, ' John', ' and')">
+      <data key="d0">0.7959832549095154</data>
+    </node>
+    <node id="(0, 11, ' John', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.487253338098526</data>
+    </node>
+    <node id="(0, 'AH bias', ' and', ' and')" />
+    <node id="(1, 10, ' John', 'When')">
+      <data key="d0">0.27563604712486267</data>
+    </node>
+    <node id="(1, 'AH bias', ' went', ' went')" />
+    <node id="(6, 3, ' John (1)', ' went')">
+      <data key="d0">0.3014100193977356</data>
+    </node>
+    <node id="(5, 'MLP', ' John (1)', ' John (1)')" />
+    <node id="(6, 'MLP', ' John (1)', ' John (1)')" />
+    <node id="(1, 'AH bias', ' John (1)', ' John (1)')" />
+    <node id="(0, 'AH bias', ' John (1)', ' John (1)')" />
+    <node id="(5, 8, ' John (1)', ' went')">
+      <data key="d0">0.68819260597229</data>
+    </node>
+    <node id="(8, 'MLP', ' to (1)', ' to (1)')" />
+    <node id="(8, 3, ' to (1)', ' John')">
+      <data key="d0">0.3720850944519043</data>
+    </node>
+    <node id="(5, 'MLP', ' John', ' John')" />
+    <node id="(2, 'MLP', ' John', ' John')" />
+    <node id="(7, 'MLP', ' John', ' John')" />
+    <node id="(4, 1, ' John', ' and')">
+      <data key="d0">0.7086237072944641</data>
+    </node>
+    <node id="(8, 3, ' to (1)', ' went')">
+      <data key="d0">0.33693286776542664</data>
+    </node>
+    <node id="(4, 'MLP', ' went', ' went')" />
+    <node id="(7, 'MLP', ' went', ' went')" />
+    <node id="(5, 10, ' went', ' and')">
+      <data key="d0">0.4203895628452301</data>
+    </node>
+    <node id="(1, 'AH bias', ' and', ' and')" />
+    <node id="(8, 10, ' to (1)', ' John (1)')">
+      <data key="d0">0.45808589458465576</data>
+    </node>
+    <node id="(8, 'MLP', ' Mary', ' Mary')" />
+    <node id="(0, 'MLP', ' Mary', ' Mary')" />
+    <node id="(1, 'AH bias', ' Mary', ' Mary')" />
+    <node id="(7, 'MLP', ' Mary', ' Mary')" />
+    <node id="(0, 'AH bias', ' Mary', ' Mary')" />
+    <node id="(0, 8, ' Mary', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.6942424178123474</data>
+    </node>
+    <node id="(0, 10, ' Mary', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.588632345199585</data>
+    </node>
+    <node id="(6, 'MLP', ' Mary', ' Mary')" />
+    <node id="(9, 9, ' to (1)', ' Mary')">
+      <data key="d0">0.6651326417922974</data>
+    </node>
+    <node id="(0, 11, ' Mary', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.608816921710968</data>
+    </node>
+    <node id="(0, 9, ' Mary', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.8205205202102661</data>
+    </node>
+    <node id="(4, 'MLP', ' Mary', ' Mary')" />
+    <node id="(1, 8, ' Mary', '&lt;|endoftext|&gt;')">
+      <data key="d0">0.874420702457428</data>
+    </node>
+    <node id="(0, 'AH offset', ' Mary', ' Mary')" />
+    <node id="(0, 'MLP', '&lt;|endoftext|&gt;', '&lt;|endoftext|&gt;')" />
+    <node id="(10, 0, ' to (1)', ' Mary')">
+      <data key="d0">0.3319447934627533</data>
+    </node>
+    <edge source="(9, 6, ' to (1)', ' Mary')" target="('Logit direction', ' to (1)')" id="0">
+      <data key="d1">2.1356723308563232</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 6, ' to (1)', ' John (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.09371533989906311</data>
+      <data key="d4">[6, 1]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 6, ' to (1)', ' John (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.13663867115974426</data>
+      <data key="d4">[0, 16, 47, 55]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 6, ' to (1)', ' John (1)')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.040173277258872986</data>
+      <data key="d4">[4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.2135915607213974</data>
+      <data key="d4">[1, 7, 38, 40]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.1334685981273651</data>
+      <data key="d4">[6, 1, 60, 39]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.16620102524757385</data>
+      <data key="d4">[11, 10, 27, 4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.12137988209724426</data>
+      <data key="d4">[11, 2]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.05006396770477295</data>
+      <data key="d4">[7]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.08686862885951996</data>
+      <data key="d4">[48, 0, 19]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(7, 'MLP', ' to (1)', ' to (1)')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.058686405420303345</data>
+      <data key="d4">[11]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(5, 'MLP', ' to (1)', ' to (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.0919542908668518</data>
+      <data key="d4">[1]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(5, 'MLP', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.026109933853149414</data>
+      <data key="d4">[10]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(6, 'MLP', ' to (1)', ' to (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.0663236677646637</data>
+      <data key="d4">[7]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(6, 'MLP', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.03651832044124603</data>
+      <data key="d4">[2]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(6, 'MLP', ' to (1)', ' to (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.037737250328063965</data>
+      <data key="d4">[47]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 11, ' to (1)', '&lt;|endoftext|&gt;')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.10427823662757874</data>
+      <data key="d4">[61]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(3, 'MLP', ' to (1)', ' to (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.06840837001800537</data>
+      <data key="d4">[1]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' to (1)', ' to (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.04331332445144653</data>
+      <data key="d4">[2]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' to (1)', ' to (1)')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.08558107912540436</data>
+      <data key="d4">[4, 3]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' to (1)', ' to (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.04333053529262543</data>
+      <data key="d4">[34, 1]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(2, 8, ' to (1)', ' gave')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.029561564326286316</data>
+      <data key="d4">[4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' to (1)', ' to (1)')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.45287366956472397</data>
+      <data key="d4">[4, 29, 2]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' to (1)', ' to (1)')" target="(7, 3, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.17072708904743195</data>
+      <data key="d4">[0]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.021894872188568115</data>
+      <data key="d4">[54]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' to (1)', ' to (1)')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.25701606273651123</data>
+      <data key="d4">[4, 1, 3]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' to (1)', ' to (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.019306227564811707</data>
+      <data key="d4">[1]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' to (1)', ' to (1)')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.12036415934562683</data>
+      <data key="d4">[5]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH offset', ' to (1)', ' to (1)')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.08962416648864746</data>
+      <data key="d4">[5]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH offset', ' to (1)', ' to (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.07697689533233643</data>
+      <data key="d4">[6, 28]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH offset', ' to (1)', ' to (1)')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.025063619017601013</data>
+      <data key="d4">[5]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH offset', ' to (1)', ' to (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.06206497550010681</data>
+      <data key="d4">[25, 15]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' gave', ' gave')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.40043334662914276</data>
+      <data key="d4">[4, 0, 29]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' gave', ' gave')" target="(7, 3, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.08372469246387482</data>
+      <data key="d4">[0]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'MLP', ' gave', ' gave')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.2228063941001892</data>
+      <data key="d4">[4]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 1, ' gave', ' gave')" target="(2, 8, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.05964292585849762</data>
+      <data key="d4">[0]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(7, 3, ' to (1)', ' gave')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.025760874152183533</data>
+      <data key="d4">[4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 5, ' gave', ' gave')" target="(7, 3, ' to (1)', ' gave')" id="0">
+      <data key="d1">0.07025976479053497</data>
+      <data key="d4">[0]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 5, ' John (1)', ' went')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.09642207622528076</data>
+      <data key="d4">[2, 7]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 5, ' John (1)', ' went')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.08343663811683655</data>
+      <data key="d4">[4]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John (1)', ' John (1)')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.4657479375600815</data>
+      <data key="d4">[4, 61, 35, 17, 24, 9]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John (1)', ' John (1)')" target="(3, 0, ' John (1)', ' John')" id="0">
+      <data key="d1">0.4012509286403656</data>
+      <data key="d4">[41, 5, 47]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John (1)', ' John (1)')" target="(6, 3, ' John (1)', ' went')" id="0">
+      <data key="d1">0.07923318445682526</data>
+      <data key="d4">[42]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John (1)', ' John (1)')" target="(5, 8, ' John (1)', ' went')" id="0">
+      <data key="d1">0.5252137035131454</data>
+      <data key="d4">[63, 25, 58]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(4, 'MLP', ' John (1)', ' John (1)')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.08833122253417969</data>
+      <data key="d4">[4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(3, 0, ' John (1)', ' John')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.1526196300983429</data>
+      <data key="d4">[4, 24]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(3, 0, ' John (1)', ' John')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.029446542263031006</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(3, 0, ' John (1)', ' John')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.03798794746398926</data>
+      <data key="d4">[4]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(2, 'MLP', ' John (1)', ' John (1)')" target="(3, 0, ' John (1)', ' John')" id="0">
+      <data key="d1">0.13675762712955475</data>
+      <data key="d4">[11, 5]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John', ' John')" target="(3, 0, ' John (1)', ' John')" id="0">
+      <data key="d1">0.5022647082805634</data>
+      <data key="d4">[41, 5, 8]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John', ' John')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.35570722818374634</data>
+      <data key="d4">[3, 15, 1, 20]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John', ' John')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.0860213190317154</data>
+      <data key="d4">[11, 10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' John', ' John')" target="(4, 1, ' John', ' and')" id="0">
+      <data key="d1">0.3650166988372803</data>
+      <data key="d4">[34]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(4, 7, ' went', ' went')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.09909915924072266</data>
+      <data key="d4">[0]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 11, ' went', '&lt;|endoftext|&gt;')" target="(4, 7, ' went', ' went')" id="0">
+      <data key="d1">0.1951371729373932</data>
+      <data key="d4">[63]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 11, ' went', '&lt;|endoftext|&gt;')" target="(5, 10, ' went', ' and')" id="0">
+      <data key="d1">0.1262740194797516</data>
+      <data key="d4">[62]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' went', ' went')" target="(4, 7, ' went', ' went')" id="0">
+      <data key="d1">0.24670496582984924</data>
+      <data key="d4">[62]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' went', ' went')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.16945010423660278</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' went', ' went')" target="(5, 8, ' John (1)', ' went')" id="0">
+      <data key="d1">0.22690631821751595</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(4, 11, ' went', ' John')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.22726327180862427</data>
+      <data key="d4">[17, 13]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' went', ' went')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.7130066454410553</data>
+      <data key="d4">[12, 15]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', ' went', ' went')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.06605364382266998</data>
+      <data key="d4">[2, 25]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'MLP', ' John', ' John')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.0026339292526245117</data>
+      <data key="d4">[11, 12]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 3, ' John', ' John')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.000658571720123291</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 5, ' John', ' John')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.008126616477966309</data>
+      <data key="d4">[12]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(3, 2, ' John', ' and')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.12574100494384766</data>
+      <data key="d4">[15]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 11, ' John', '&lt;|endoftext|&gt;')" target="(3, 2, ' John', ' and')" id="0">
+      <data key="d1">0.7333570346236229</data>
+      <data key="d4">[10]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' and', ' and')" target="(3, 2, ' John', ' and')" id="0">
+      <data key="d1">0.4210590124130249</data>
+      <data key="d4">[9]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' and', ' and')" target="(4, 1, ' John', ' and')" id="0">
+      <data key="d1">0.4722040593624115</data>
+      <data key="d4">[34]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 10, ' John', 'When')" target="(4, 11, ' went', ' John')" id="0">
+      <data key="d1">0.1432284712791443</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' went', ' went')" target="(5, 5, ' John (1)', ' went')" id="0">
+      <data key="d1">0.23811620473861694</data>
+      <data key="d4">[60]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' went', ' went')" target="(6, 3, ' John (1)', ' went')" id="0">
+      <data key="d1">0.13210752606391907</data>
+      <data key="d4">[57]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' went', ' went')" target="(5, 8, ' John (1)', ' went')" id="0">
+      <data key="d1">0.3999897837638855</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(6, 3, ' John (1)', ' went')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.07309615612030029</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 'MLP', ' John (1)', ' John (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.07723134756088257</data>
+      <data key="d4">[7]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 'MLP', ' John (1)', ' John (1)')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.06192368268966675</data>
+      <data key="d4">[3]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(6, 'MLP', ' John (1)', ' John (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.07200849056243896</data>
+      <data key="d4">[0]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' John (1)', ' John (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.12908422946929932</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' John (1)', ' John (1)')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.12662875652313232</data>
+      <data key="d4">[59]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' John (1)', ' John (1)')" target="(8, 10, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.13477148115634918</data>
+      <data key="d4">[4, 6]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 8, ' John (1)', ' went')" target="(8, 6, ' to (1)', ' John (1)')" id="0">
+      <data key="d1">0.021308377385139465</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(8, 'MLP', ' to (1)', ' to (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.065278559923172</data>
+      <data key="d4">[6, 28]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 'MLP', ' to (1)', ' to (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.11120083928108215</data>
+      <data key="d4">[19, 48, 46]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 'MLP', ' to (1)', ' to (1)')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.0586530864238739</data>
+      <data key="d4">[4]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 3, ' to (1)', ' John')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.030834972858428955</data>
+      <data key="d4">[6]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(5, 'MLP', ' John', ' John')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.053714677691459656</data>
+      <data key="d4">[25, 11]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(2, 'MLP', ' John', ' John')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.033230215311050415</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(7, 'MLP', ' John', ' John')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.016814514994621277</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(4, 1, ' John', ' and')" target="(8, 3, ' to (1)', ' John')" id="0">
+      <data key="d1">0.017095506191253662</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(8, 3, ' to (1)', ' went')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.026175707578659058</data>
+      <data key="d4">[6]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(4, 'MLP', ' went', ' went')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.048909738659858704</data>
+      <data key="d4">[4, 5]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(7, 'MLP', ' went', ' went')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.04093453288078308</data>
+      <data key="d4">[63, 5]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(5, 10, ' went', ' and')" target="(8, 3, ' to (1)', ' went')" id="0">
+      <data key="d1">0.020358026027679443</data>
+      <data key="d4">[10]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' and', ' and')" target="(5, 10, ' went', ' and')" id="0">
+      <data key="d1">0.15714818239212036</data>
+      <data key="d4">[62]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(8, 10, ' to (1)', ' John (1)')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.02109798789024353</data>
+      <data key="d4">[14]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 10, ' to (1)', ' John (1)')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.0763595849275589</data>
+      <data key="d4">[25, 16, 18]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 10, ' to (1)', ' John (1)')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.03994445502758026</data>
+      <data key="d4">[10]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(8, 'MLP', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.08304867148399353</data>
+      <data key="d4">[6, 16]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(8, 'MLP', ' Mary', ' Mary')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.06875017285346985</data>
+      <data key="d4">[16, 61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.18906457722187042</data>
+      <data key="d4">[6, 1, 16, 5, 28]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' Mary', ' Mary')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.16092810034751892</data>
+      <data key="d4">[16, 26, 51]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'MLP', ' Mary', ' Mary')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.05401545763015747</data>
+      <data key="d4">[4]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.07929059863090515</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' Mary', ' Mary')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.08789241313934326</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 'AH bias', ' Mary', ' Mary')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.03886844217777252</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(7, 'MLP', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.0645056962966919</data>
+      <data key="d4">[1, 36]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(7, 'MLP', ' Mary', ' Mary')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.05672574043273926</data>
+      <data key="d4">[15, 16, 55]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.04581049084663391</data>
+      <data key="d4">[6]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH bias', ' Mary', ' Mary')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.07259787619113922</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 8, ' Mary', '&lt;|endoftext|&gt;')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.01921309530735016</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 10, ' Mary', '&lt;|endoftext|&gt;')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.020726263523101807</data>
+      <data key="d4">[61]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(6, 'MLP', ' Mary', ' Mary')" target="(9, 6, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.01037280261516571</data>
+      <data key="d4">[5]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(6, 'MLP', ' Mary', ' Mary')" target="(10, 0, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.024219781160354614</data>
+      <data key="d4">[2]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(9, 9, ' to (1)', ' Mary')" target="('Logit direction', ' to (1)')" id="0">
+      <data key="d1">2.3877627849578857</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 11, ' Mary', '&lt;|endoftext|&gt;')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.05695730447769165</data>
+      <data key="d4">[1]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 9, ' Mary', '&lt;|endoftext|&gt;')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.03927144408226013</data>
+      <data key="d4">[16]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(4, 'MLP', ' Mary', ' Mary')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.019329681992530823</data>
+      <data key="d4">[16]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(1, 8, ' Mary', '&lt;|endoftext|&gt;')" target="(9, 9, ' to (1)', ' Mary')" id="0">
+      <data key="d1">0.02131551504135132</data>
+      <data key="d4">[1]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(0, 'AH offset', ' Mary', ' Mary')" target="(1, 8, ' Mary', '&lt;|endoftext|&gt;')" id="0">
+      <data key="d1">0.14152032136917114</data>
+      <data key="d4">[25]</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+    <edge source="(0, 'MLP', '&lt;|endoftext|&gt;', '&lt;|endoftext|&gt;')" target="(1, 8, ' Mary', '&lt;|endoftext|&gt;')" id="0">
+      <data key="d1">0.07402169704437256</data>
+      <data key="d4">[25]</data>
+      <data key="d2">s</data>
+      <data key="d3">#377EB8</data>
+    </edge>
+    <edge source="(10, 0, ' to (1)', ' Mary')" target="('Logit direction', ' to (1)')" id="0">
+      <data key="d1">0.8400601148605347</data>
+      <data key="d2">d</data>
+      <data key="d3">#E41A1C</data>
+    </edge>
+  </graph>
+</graphml>
