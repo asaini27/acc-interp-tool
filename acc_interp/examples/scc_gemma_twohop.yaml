@@ -1,5 +1,5 @@
 # A two-hop prompt's ACC++ circuit on gemma-2-2b ("The capital of the state containing Seattle is"
-# -> " Olympia"), traced with trace_prompts.py, then labeled and graded on pile-10k with the same
+# -> " Olympia"), traced with trace_prompts.py (in the Interpreting-Circuits-LLM repo), then labeled and graded on pile-10k with the same
 # setup as our 62.5% run (attention >= uniform ranking, DeepSeek-70B labeler, Qwen3.8-27B judge).
 #   python trace_prompts.py --which Seattle          (or qsub trace_prompts.qsub)
 #   mkdir -p /projectnb/mcnet/asaini/runs/gemma_twohop

@@ -12,7 +12,8 @@ You give it the circuits you traced with ACC++: the graph files and the prompts 
 ## Install
 
 ```
-pip install -e ".[extract,llm]"    # from the repo root; ".[extract,api]" to label and grade through an API
+git clone https://github.com/asaini27/acc-interp-tool.git
+pip install -e "acc-interp-tool[extract,llm]"    # "[extract,api]" to label and grade through an API
 ```
 
 The labeling and grading models run on [vLLM](https://docs.vllm.ai), and each needs one or two large GPUs. Rotary models such as gemma also need `accpp_tracer` from the ACC++ repo. Each stage can run in its own environment, because stages share only files. If you can't install into an environment, `python -m acc_interp` works with the repo on `PYTHONPATH`.
@@ -118,4 +119,4 @@ If you already have one (for example, built by the ACC++ repo's `extract_signals
 
 ## Example: our gemma-2-2b run on BU's SCC
 
-[`examples/scc_gemma_pile10k.yaml`](examples/scc_gemma_pile10k.yaml) reproduces our gemma-2-2b pile-10k result: 62.5% of testable signals are interpretable, with the DeepSeek-R1-70B labeler and the Qwen3.8-27B judge.
+[`examples/scc_gemma_pile10k.yaml`](acc_interp/examples/scc_gemma_pile10k.yaml) reproduces our gemma-2-2b pile-10k result: 62.5% of testable signals are interpretable, with the DeepSeek-R1-70B labeler and the Qwen3.8-27B judge.

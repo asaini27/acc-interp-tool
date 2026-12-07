@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "acc-interp"
 version = "0.1.0"
 description = "English labels for ACC++ circuit signals, graded by an LLM judge"
-readme = "acc_interp/README.md"
+readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy", "h5py", "scipy", "pyyaml", "transformers"]
 
