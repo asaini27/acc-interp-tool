@@ -37,7 +37,9 @@ pip install -e "acc-interp-tool[extract,api]"     # label and grade through an A
 pip install git+https://github.com/gaabrielfranco/accpp-tracer
 ```
 
-`extract` installs what runs your model over text. `api` or `llm` installs what runs the labeling models. ACC++ itself is needed to read your circuits.
+Or, without cloning: `pip install "acc-interp[extract,api] @ git+https://github.com/asaini27/acc-interp-tool"`. Clone it if you want to change the code or run the tests.
+
+`extract` installs what runs your model over text (and the J-lens). `api` or `llm` installs what runs the labeling models. ACC++ itself is needed to read your circuits.
 
 ### 2. Save your circuits, and which prompt each came from
 
