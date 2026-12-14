@@ -13,6 +13,11 @@ circuits:
 model:
   name: gemma-2-2b
 
+jlens:
+  enabled: true
+  words: [" Washington", " Olympia"]   # hop 1 (the state) and hop 2 (its capital)
+  # lens: /projectnb/mcnet/asaini/Interpreting-Circuits-LLM/jlens_gemma-2-2b.pt   # reuse the J we already fitted
+
 report:
   per_group: 100              # one circuit has few signals: show them all
 

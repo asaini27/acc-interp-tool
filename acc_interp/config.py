@@ -17,7 +17,22 @@ DEPENDS = {
     "label": ["labeler"],
     "grade": ["grader"],
     "score": ["score"],
+    "jlens": ["model.name", "jlens"],
 }
+# jlens is a side branch: it reads the signals and the tokenized corpus, and nothing reads it but the
+# report, so its settings never invalidate labels or grades.
+CHAIN = {"jlens": ["signals", "tokenize", "jlens"]}
+
+
+def chain(stage):
+    return CHAIN.get(stage) or STAGES[:STAGES.index(stage) + 1]
+
+
+def later(stage):
+    """Stages built on this one's output, so redone after it is."""
+    if stage in CHAIN:
+        return []
+    return STAGES[STAGES.index(stage) + 1:] + [s for s, c in CHAIN.items() if stage in c[:-1]]
 
 
 def defaults():
@@ -86,6 +101,11 @@ class Run:
             raise SystemExit("config: examples.ranking must be 'score' or 'score_attn_uniform'")
         if c["corpus"]["tokenization"] not in ("concat", "per_doc"):
             raise SystemExit("config: corpus.tokenization must be 'concat' or 'per_doc'")
+        j = c["jlens"]
+        if isinstance(j["words"], str) or not all(isinstance(w, str) for w in j["words"]):
+            raise SystemExit("config: jlens.words must be a list of strings, e.g. [\" Washington\"]")
+        if j["lens"]:
+            j["lens"] = self.path(j["lens"])
         os.makedirs(os.path.join(self.dir, ".state"), exist_ok=True)
 
     def path(self, p):
@@ -113,7 +133,7 @@ class Run:
     def key(self, stage):
         """Every setting the stage's output depends on (its own and all earlier stages')."""
         out = {}
-        for s in STAGES[:STAGES.index(stage) + 1]:
+        for s in chain(stage):
             for dotted in DEPENDS[s]:
                 if dotted == "circuits" and not self.cfg["circuits"]["graphs"]:
                     continue                     # no graphs: runs keep the settings key they had before
@@ -157,7 +177,7 @@ class Run:
             print(f"{name}: resuming", flush=True)
         if force:   # later stages were built on the old output
             for f in os.listdir(os.path.join(self.dir, ".state")):
-                if f.split(".")[0].split("_")[0] in STAGES[STAGES.index(stage) + 1:]:
+                if f.split(".")[0].split("_")[0] in later(stage):
                     os.remove(os.path.join(self.dir, ".state", f))
         with open(p, "w") as f:
             json.dump(dict(status="started", key=key), f, indent=1)

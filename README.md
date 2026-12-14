@@ -10,7 +10,7 @@ your ACC++ graphs  ──►  find where each signal fires in ordinary text  ─
         report.html  ◄──  statistical test  ◄──  a second LLM checks the label  ◄──┘
 ```
 
-For every signal you get a one-line label, for example *"the definite article 'the' before a place name"*, and a verdict: **interpretable** or not.
+For every signal you get a one-line label, for example *"the definite article 'the' before a place name"*, and a verdict: **interpretable** or not. Optionally, the [J-lens](#read-signals-as-words-with-the-j-lens) also reads each signal directly as a ranked list of words, with no LLM.
 
 ---
 
@@ -133,6 +133,7 @@ The run goes through these stages, in order:
 | `signals` | reads your graphs and rebuilds both sides of every edge's signal → `signals.h5` |
 | `tokenize` | cuts the text corpus into rows of 32 tokens |
 | `extract` | runs your model over the corpus and keeps, per signal, the 40 places it fires hardest and 40 random places |
+| `jlens` | only with `jlens.enabled: true`: reads every signal as words with the J-lens ([below](#read-signals-as-words-with-the-j-lens)) |
 | `label` | the labeler reads the top examples and writes one label |
 | `grade` | the judge sees top and random examples mixed together and marks which ones fit the label |
 | `score` | a statistical test: does the label pick out the top examples better than chance? |
@@ -155,6 +156,7 @@ Everything is in `my_run/`:
 | `report.html` | **start here.** Browse signals: the label, the verdict, and the examples behind it (open in a browser) |
 | `summary.json` | get the headline number, for example "16 of 23 testable signals interpretable (70%)", and a per-layer table |
 | `signals.csv` | get one row per signal (edge, label, interpretable or not, p-value) for your own analysis |
+| `jlens.csv`, `jlens.json` | with the J-lens on: each signal's top words and the ranks of your words (the report shows them too) |
 
 How to read a signal's verdict:
 
@@ -205,6 +207,26 @@ Check each provider's docs for the current URL. If the labeler is a reasoning mo
 
 **Cost of an API run.** Each signal takes 1 labeling request and 4 judging requests (20 top + 20 random examples, judged 5 + 5 at a time). A 25-signal circuit is about 125 requests.
 
+### Read signals as words with the J-lens
+
+The labels above describe where a signal fires in ordinary text. The J-lens answers a different question: **which words does this signal point to?** It runs the signal through the model's own output layer (the step that turns its last vector into a score for every word), after translating it from its layer to a late layer with **J**, the average Jacobian of the residual stream. No LLM is involved. Turn it on in the config:
+
+```yaml
+jlens:
+  enabled: true
+  words: [" Washington", " Olympia"]    # optional: report these words' ranks (single tokens, usually with a leading space)
+```
+
+What it does:
+
+1. **Fits J once** on the first 25 corpus documents (128 tokens each) and saves it as `jlens.pt`. For gemma-2-2b this takes a few minutes on one GPU. It is reused on reruns while those settings stay the same, and `jlens.lens: other_run/jlens.pt` reuses one from another run of the same model.
+2. **Reads every signal**, both sides (S_U and S_V) and both signs, since a signal's sign is arbitrary. Words are ranked among the 1,000 most common corpus tokens plus your `words` (`jlens.dict_size`; `0` means the whole vocabulary), so rare junk tokens can't win. Rank 1 is the word the signal points to most.
+3. **On the traced prompt** (when you gave `circuits`): reads the residual stream at the signal's destination and source tokens, and what the downstream head writes when it attends to the source (its OV output).
+
+Each reading is made at the downstream head's layer, where the head reads the signal, and at the upstream node's layer; the report has a button for each. Layers at or past the target (the second-to-last layer) are read directly, which is the plain logit lens. The ranks come with no significance test.
+
+The J-lens follows the recipe of the released lenses at [camilablank/workspace-lenses](https://huggingface.co/camilablank/workspace-lenses).
+
 **Report your numbers with the models you used.** Results depend on the labeler and the judge. The `config.yaml` in the run folder records both.
 
 ---
@@ -215,7 +237,7 @@ Check each provider's docs for the current URL. If the labeler is a reasoning mo
 
 | Job | Runs | Needs |
 |---|---|---|
-| extract | signals, tokenize, extract | 1 GPU |
+| extract | signals, tokenize, extract, jlens | 1 GPU |
 | label | label | the labeler's GPUs (none with an API) |
 | grade | grade | the judge's GPUs (none with an API) |
 | score | score, report | CPU only |
@@ -255,6 +277,7 @@ Run `acc-interp init` to see all of them, each with a comment.
 | `grader.backend` / `.model` | vLLM, Qwen3.8-27B | who checks them |
 | `grader.n_examples` | `20` | top and random examples the judge sees per signal |
 | `score.alpha` | `0.05` | false discovery rate for calling a signal interpretable |
+| `jlens.enabled` / `.words` | off, none | read every signal with the J-lens; words whose rank to report |
 | `circuits.prepend_bos` | model default | set it if you passed `prepend_bos` to `tracer.trace` |
 
 ---
@@ -270,6 +293,8 @@ Run `acc-interp init` to see all of them, each with a comment.
 | `acc-interp: command not found` | The command was installed somewhere not on your `PATH`. Use `python -m acc_interp` instead; it does the same thing. |
 | gemma fails to download | It's gated: accept its license on Hugging Face and run `huggingface-cli login`. |
 | a job died partway | Run the same command again. It continues where it stopped. |
+| `jlens: word ' Washington state' is 2 tokens` | `jlens.words` takes single tokens. Most words need a leading space: `" Washington"`. |
+| out of GPU memory while fitting J | Lower `jlens.batch` (output dimensions per backward pass). |
 
 ---
 
@@ -302,4 +327,4 @@ pip install git+https://github.com/gaabrielfranco/accpp-tracer
 pytest
 ```
 
-The tests take about 35 seconds on a laptop CPU. They run every stage on a real ACC++ circuit, the IOI prompt traced on GPT-2 small (`tests/data/`, rebuilt by `tests/data/make_circuit.py`), with a small text corpus and a stand-in for the labeling LLMs.
+The tests take about a minute and a half on a laptop CPU. They run every stage, the J-lens included, on a real ACC++ circuit, the IOI prompt traced on GPT-2 small (`tests/data/`, rebuilt by `tests/data/make_circuit.py`), with a small text corpus and a stand-in for the labeling LLMs.

@@ -8,7 +8,7 @@ import subprocess
 PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STEPS = [   # job, the commands it runs
-    ("extract", ["signals", "tokenize", "extract"]),
+    ("extract", ["signals", "tokenize", "extract", "jlens"]),
     ("label", ["label"]),
     ("grade", ["grade"]),
     ("score", ["score", "report"]),

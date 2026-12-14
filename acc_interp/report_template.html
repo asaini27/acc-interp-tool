@@ -82,7 +82,7 @@ h2{font-size:14px;margin:18px 0 6px;font-weight:650}
 <script type="application/json" id="data">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById("data").textContent);
-const st = {group:"all", sel:0, rank:"new"};
+const st = {group:"all", sel:0, rank:"new", jl:"down"};
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const pct = x => (100*x).toFixed(0)+"%";
 const num = x => (Math.abs(x)>=100 ? x.toFixed(0) : x.toPrecision(3));
@@ -97,11 +97,26 @@ function snip(sn){
 }
 function jlBlock(s){
   const J = s.jlens; if (!J) return "";
+  const v = st.jl, V = J.views[v], rd = J.read[v];
   const t = a => a.map(x => `<span class="t">${show(x)}</span>`).join("");
-  const rows = [["dest","Dest side (S_U)"],["src","Src side (S_V)"]].map(([k,n]) =>
-    `<tr class="${s.type===k?"on":""}"><td>${n}${s.type===k?" ← signal's side":""}</td><td>${t(J[k].pos)}</td><td>${t(J[k].neg)}</td></tr>`).join("");
-  return `<h2>J-lens top-5 tokens <span class="muted">(${J.lens==="J"?"Jacobian lens":"logit lens: layer is past the lens target"}; a signal's sign is arbitrary, so both directions)</span></h2>`+
-    `<div class="jlwrap"><table class="jl"><tr><th></th><th>+ direction</th><th>− direction</th></tr>${rows}</table></div>`;
+  const rk = r => { const e = Object.entries(r); return !e.length ? "" :
+    `<div class="muted" style="font-family:var(--sans);margin-top:3px">${e.map(([w,n]) => `${esc(w.trim())}: rank ${n}`).join(" · ")}</div>`; };
+  const cell = r => `<td>${t(r.top)}${rk(r.ranks)}</td>`;
+  const seg = `<span class="seg">` + [["up",`Upstream · layer ${J.views.up.layer}`],["down",`Downstream · layer ${J.views.down.layer}`]]
+    .map(([k,l]) => `<button class="${v===k?"on":""}" data-jl="${k}">${l}</button>`).join("") + `</span>`;
+  const sig = [["dest","S_U","Dest side (S_U)"],["src","S_V","Src side (S_V)"]].map(([k,side,n]) =>
+    `<tr class="${s.type===k?"on":""}"><td>${n}${s.type===k?" ← signal's side":""}</td>${cell(rd[side].pos)}${cell(rd[side].neg)}</tr>`).join("");
+  const O = J.out, out = !O ? "" : `<tr><th>Head output <span style="text-transform:none;letter-spacing:0">(OV · source token, read entering layer ${O.layer}, ${O.lens})</span></th><th>+ direction</th><th>− direction</th></tr>`+
+    `<tr class="on"><td>What ${esc(s.dst)} adds to the residual<div class="muted" style="font-family:var(--sans);margin-top:3px">+ is what the head writes</div></td>${cell(O.pos)}${cell(O.neg)}</tr>`;
+  const R = J.resid && J.resid[v], res = !R ? "" : `<tr><th colspan="3" style="padding-top:14px">Residual stream on the prompt, entering layer ${V.layer} `+
+    `<span style="text-transform:none;letter-spacing:0">(the model's actual state: one reading)</span></th></tr>` +
+    [["dest","At destination"],["src","At source"]].map(([k,n]) =>
+      `<tr><td>${n} "${esc(R[k].token)}"</td><td colspan="2">${t(R[k].top)}${rk(R[k].ranks)}</td></tr>`).join("");
+  const dict = D.jlens.dict_size;
+  return `<h2>J-lens <span class="muted">(top words among ${dict.toLocaleString()} ${dict < 5000 ? "common words" : "tokens"}, and ranks)</span> ${seg}</h2>`+
+    `<div class="muted" style="font-size:12.5px;margin:-2px 0 6px">Read at layer ${V.layer}, ${v==="up"?"where the upstream node writes the signal":"where the downstream head reads it"}, `+
+    `with the ${V.lens}. A signal's sign is arbitrary, so both directions.</div>`+
+    `<div class="jlwrap"><table class="jl">${out}<tr><th>Signal</th><th>+ direction</th><th>− direction</th></tr>${sig}${res}</table></div>`;
 }
 function topBlock(s){
   const o = s.old;
@@ -143,6 +158,7 @@ document.addEventListener("click", e => {
   if (b.dataset.g){ st.group=b.dataset.g; const v=visible(); if (!v.includes(st.sel)) st.sel=v[0]; }
   else if (b.dataset.i){ st.sel=+b.dataset.i; window.scrollTo({top:0}); }
   else if (b.dataset.r){ st.rank=b.dataset.r; }
+  else if (b.dataset.jl){ st.jl=b.dataset.jl; }
   else if (b.dataset.step) return step(+b.dataset.step);
   else return;
   render();

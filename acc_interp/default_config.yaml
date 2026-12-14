@@ -82,6 +82,20 @@ grader:
     refusal_fallback: true    # anthropic: a declined request is retried on another model in the same call
     extra: {}                 # added to every request as is
 
+# J-lens (optional): read every signal as words with the model's own output layer, after
+# translating it to a late layer with J, the residual stream's average Jacobian. Needs a GPU for
+# gemma-sized models (fitting J on 25 documents takes a few minutes; it is saved and reused).
+jlens:
+  enabled: false
+  words: []                   # words whose rank to report, e.g. [" Washington", " Olympia"] (single tokens)
+  dict_size: 1000             # rank among the N most frequent corpus tokens (+ words); 0 = whole vocabulary
+  top: 5                      # top words listed per reading
+  lens: null                  # a fitted jlens.pt from another run of the same model; null = fit here
+  n_docs: 25                  # fitting J: corpus documents (the first with at least seq_len tokens)
+  seq_len: 128                #   tokens per document
+  skip_first: 4               #   source positions skipped at the start of each document
+  batch: 16                   #   output dimensions per backward pass (lower it if the GPU runs out of memory)
+
 score:
   alpha: 0.05                 # Benjamini-Hochberg false discovery rate
 
@@ -96,7 +110,7 @@ cluster:
   options: []
   setup: []
   jobs:
-    extract: {options: [], setup: []}           # tokenize + extract, 1 GPU
+    extract: {options: [], setup: []}           # signals + tokenize + extract + jlens, 1 GPU
     label:   {options: [], setup: [], tasks: 1} # tasks = jobs labeling layers in parallel
     grade:   {options: [], setup: []}
     score:   {options: [], setup: []}           # score + report, CPU only

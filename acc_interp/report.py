@@ -1,5 +1,6 @@
 """report: one self-contained HTML page (report.html) with a random sample of interpretable and
-not-interpretable signals, each with its label, the judge's verdict and the examples it saw."""
+not-interpretable signals, each with its label, the judge's verdict and the examples it saw, and
+the J-lens readings when the jlens stage ran."""
 import json
 import os
 
@@ -66,6 +67,14 @@ def run(run, examples=None):
     title = f"{cfg['model']['name']}: {os.path.basename(cfg['corpus']['name'].rstrip('/'))}, {cfg['grader']['model'].split('/')[-1]} judge"
     note = f"Top {N} = {ranking[cfg['examples']['ranking']]}. Labeler {cfg['labeler']['model'].split('/')[-1]}."
     data = dict(title=title, note=note, testable=len(testable), n_pass=n_pass, signals=signals)
+    jpath = run.path("jlens.json")
+    if os.path.exists(jpath) and run.status("jlens") == "done":
+        with open(jpath) as f:
+            jl = json.load(f)
+        by_key = {(s["layer"], s["index"]): s for s in jl["signals"]}
+        for s in signals:
+            s["jlens"] = by_key.get((s["layer"], s["index"]))
+        data["jlens"] = dict(dict_size=jl["dict_size"], target=jl["target_layer"])
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     out = run.path("report.html")
     with open(TEMPLATE, encoding="utf-8") as f, open(out, "w", encoding="utf-8") as g:

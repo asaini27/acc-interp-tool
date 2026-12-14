@@ -6,7 +6,8 @@
   acc-interp submit my_run/config.yaml        # or as cluster jobs (SLURM / SGE)
   acc-interp status my_run/config.yaml
 
-One stage at a time: tokenize, extract, label, grade, score, report.
+One stage at a time: signals, tokenize, extract, jlens, label, grade, score, report
+(jlens only with jlens.enabled).
 """
 import argparse
 import os
@@ -16,7 +17,7 @@ import sys
 
 from . import config
 
-STAGES = ["signals", "tokenize", "extract", "label", "grade", "score", "report"]
+STAGES = ["signals", "tokenize", "extract", "jlens", "label", "grade", "score", "report"]
 
 
 def cmd_init(a):
@@ -44,6 +45,9 @@ def cmd_stage(a):
     elif a.stage == "extract":
         from . import extract
         extract.run(run, a.force)
+    elif a.stage == "jlens":
+        from . import jlens
+        jlens.run(run, a.force)
     elif a.stage == "label":
         from . import label
         label.run(run, a.task, a.ntasks, a.force)
@@ -79,6 +83,8 @@ def cmd_status(a):
     stages = ("signals", "tokenize", "extract") if run.cfg["circuits"]["graphs"] else ("tokenize", "extract")
     for s in stages:
         print(f"{s:9s} {run.status(s) or '-'}")
+    if run.cfg["jlens"]["enabled"]:
+        print(f"jlens     {run.status('jlens') or '-'}")
     if os.path.exists(run.examples):
         layers = config.layers_in(run.examples)
         done = [L for L in layers if run.status(f"label_{L}") == "done"]
@@ -127,6 +133,14 @@ def cmd_check(a):
             say(True, f"signals: {len(layers)} layers in {c['signals']}")
         except SystemExit as e:
             say(False, str(e))
+    j = c["jlens"]
+    if j["enabled"]:
+        if j["lens"]:
+            say(os.path.exists(j["lens"]), f"jlens: lens file {j['lens']}")
+        else:
+            print(f"      jlens: on; J is fitted on {j['n_docs']} corpus documents of {j['seq_len']} tokens (saved as jlens.pt)")
+        if not c["circuits"]["graphs"]:
+            print("      jlens: no circuits.prompts, so signals only (no residual or head output on the prompt)")
     name = c["corpus"]["name"]
     if os.path.isabs(name):
         say(os.path.exists(name), f"corpus: local file {name}")
