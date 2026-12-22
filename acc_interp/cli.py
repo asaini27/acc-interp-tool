@@ -154,7 +154,9 @@ def cmd_check(a):
             cc = torch.cuda.get_device_capability()
             print(f"      GPU: {torch.cuda.get_device_name()} (compute capability {cc[0]}.{cc[1]})")
             if c["labeler"]["backend"] == "vllm" and "fp8" in c["labeler"]["model"].lower():
-                say(cc >= (8, 9), "labeler is FP8: needs compute capability >= 8.9 on the label job's GPUs")
+                # only the label stage needs it, often on other GPUs (a cluster job), so a note, not a failure
+                print(("ok    " if cc >= (8, 9) else "note  ") + "labeler is FP8: the GPUs that run the label stage "
+                      "need compute capability >= 8.9" + ("" if cc >= (8, 9) else " (this one doesn't)"))
         else:
             print("      GPU: none here (fine if the stages run as cluster jobs)")
     except ImportError:

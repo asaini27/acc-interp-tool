@@ -259,6 +259,8 @@ cluster:
     score:   {options: ["--time=1:00:00"]}
 ```
 
+**GPU size for the extract job.** For gemma-2-2b it needs a GPU with more than 16 GB of memory: the `signals` stage (ACC++ rebuilding each edge's signal) runs out of memory on 16 GB cards such as the V100-16GB. A 48 GB card (L40S, A6000) or an 80 GB one (A100, H100) works. GPT-2 runs on anything, or on the CPU.
+
 Job scripts go in `my_run/jobs/` and their logs in `my_run/logs/`. For a full working example on an SGE cluster, see [`acc_interp/examples/scc_gemma_pile10k.yaml`](acc_interp/examples/scc_gemma_pile10k.yaml).
 
 ---
@@ -291,7 +293,9 @@ Run `acc-interp init` to see all of them, each with a comment.
 | `node token ' John (1)' is not in the prompt's tokens` | The prompt in `prompts.jsonl` isn't the one the graph was traced on, or `prepend_bos` differs. Copy the exact string you traced with. |
 | `settings changed since it ran (...)` | You edited the config after a stage ran. Use a new run folder, or add `--force`. |
 | `unknown setting 'model.nmae'` | A typo in the config. The message names the setting. |
-| `... is FP8, which needs a GPU of compute capability >= 8.9` | The default labeler needs a newer GPU (L40S, H100). Ask your cluster for one, or use an API backend. |
+| `note  labeler is FP8: ... need compute capability >= 8.9` | The default labeler needs a newer GPU (L40S, H100) for the label stage. Ask your cluster for one, or use an API backend. If this run doesn't label (for example only the J-lens), ignore it. |
+| `CUDA error: no kernel image is available for execution on the device` | The GPU is older than your PyTorch supports (for example a P100). Ask for a newer one; on SGE clusters such as BU's SCC, `-l gpu_c=7.0` or higher. |
+| `CUDA out of memory` in the `signals` stage | Rebuilding signals with ACC++ needs more than 16 GB of GPU memory for gemma-2-2b. Ask for a larger GPU; on the SCC, `-l gpu_c=8.9` gets 48 GB L40S cards. |
 | `acc-interp: command not found` | The command was installed somewhere not on your `PATH`. Use `python -m acc_interp` instead; it does the same thing. |
 | gemma fails to download | It's gated: accept its license on Hugging Face and run `huggingface-cli login`. |
 | a job died partway | Run the same command again. It continues where it stopped. |
